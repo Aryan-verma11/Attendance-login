@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Attendance</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body >
+
+
+<h2>Attendance System</h2>
+<div class="login">
+
+<input type="text" id="studentName" placeholder="Enter Student Name">
+<button onclick="addStudent()">Add</button>
+</div>
+
+<ul id="list"></ul>
+
+<script>
+function addStudent(){
+  let name = document.getElementById("studentName").value;
+
+  let li = document.createElement("li");
+  li.innerHTML = name + 
+    " <button onclick='mark(this,\"Present\")'>Present</button>" +
+    " <button onclick='mark(this,\"Absent\")'>Absent</button>";
+
+  document.getElementById("list").appendChild(li);
+}
+
+function mark(btn, status){
+  btn.parentElement.style.color = status === "Present" ? "green" : "red";
+}
+</script>
+
+</body>
+</html>
